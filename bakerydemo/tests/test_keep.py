@@ -205,3 +205,17 @@ class DataTests(TestCase):
             'wagtailcore_page': 31, 'wagtailimages_image': 37, 'wagtaildocs_document': 0,
             'wagtailforms_formsubmission': 1, 'taggit_tag': 13,
         })
+
+
+class PageTextTests(TestCase):
+    """Visible text of every live page (page bodies included), clock fixed to Mon 12:00."""
+    snapshot = json.loads((Path(__file__).parent / 'pages_snapshot.json').read_text(encoding='utf-8'))
+
+    def test_page_text_unchanged(self):
+        with mock.patch('bakerydemo.locations.models.datetime') as clock:
+            clock.now.return_value = datetime(2026, 12, 7, 12, 0)
+            for path, expected in self.snapshot.items():
+                with self.subTest(path=path):
+                    r = self.client.get(path)
+                    self.assertEqual(r.status_code, 200)
+                    self.assertEqual(text(r).strip(), expected)

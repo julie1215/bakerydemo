@@ -2,7 +2,7 @@
 
 출처: `notes/gap.md`. 올린 기준: 올리기를 막는 줄, 또는 `notes/keep.md`의 기능을 깨뜨릴 수 있는 줄.
 공통 확인 명령(이하 「테스트」):
-`python manage.py test bakerydemo.tests --settings=bakerydemo.settings.test --keepdb` → 19개 모두 OK
+`python manage.py test bakerydemo.tests --settings=bakerydemo.settings.test --keepdb` → 20개 모두 OK (`baseline`에서 `PageTextTests` 추가)
 
 ## 얽힌 묶음
 - **묶음 A (판 사슬)**: 1 · 2 · 3 — Python · Django · Wagtail · Pillow는 따로 못 올린다. 한 번에.
@@ -19,7 +19,7 @@
 | 6 | 편집 패널 클래스 삭제 | gap C4 | `edit_handlers` · `*ChooserPanel` · `StreamFieldPanel` 0건 | `rg "edit_handlers\|StreamFieldPanel\|ImageChooserPanel\|SnippetChooserPanel" bakerydemo` |
 | 7 | modeladmin 분리 — 앱 로딩 실패로 모든 화면이 죽는다 | gap C6 · `base/wagtail_hooks.py:1`, `settings/base.py:57` | 서버가 뜬다 (대체 패키지 또는 snippets로 이전) | `manage.py check` + 테스트 |
 | 8 | wagtailfontawesome — 모든 화면 head가 이 태그를 쓴다 | gap P4 · T1 · `templates/includes/head.html:30-31`. 유저 화면 아이콘: `templates/includes/footer.html:9-27` (GitHub · Twitter · 링크), `templates/tags/breadcrumbs.html:11` (홈) | 패키지 제거 또는 대체, 모든 화면 200, 꼬리말 · 빵부스러기 아이콘이 원본과 같다 | 테스트(메뉴) + 브라우저로 꼬리말 아이콘 3개 · 빵부스러기 홈 아이콘 비교 |
-| 9 | 검색: `Query` 이동 + 인덱스 교체 | gap C5 · D2 · `search/views.py:6`, `:38`, `:41` | bread → 6건, yeast → 1, reykjavik → 1, zzzz → 없음 | 테스트(SearchTests) + `/search/?q=bread` |
+| 9 | 검색: `Query` 이동 + 인덱스 교체 | gap C5 · D2 · `search/views.py:6`, `:38`, `:41` | bread → 5건 (Bagel은 낡은 색인 탓이라 사람이 기대값에서 뺌, `notes/keep.md` 검색 절), yeast → 1, reykjavik → 1, zzzz → 없음 | 테스트(SearchTests) + `/search/?q=bread` |
 | 10 | StreamField 텍스트 → JSON 변환 | gap D1 | 본문이 원본과 같고 API 응답 72개가 같다 | 테스트(ApiTests · BlogTests) + 글 하나를 브라우저로 원본과 비교 |
 | 11 | 2.16 → 8.1 한 번에 migrate가 막힐 수 있다 (+ 레거시 blog 미반영 변경) | gap D3 · C9 | `migrate` 성공, 페이지 31 · 이미지 37 | 테스트(DataTests) + `manage.py showmigrations` · `makemigrations --check` |
 | 12 | debug-toolbar <4 핀 · 무조건 import | gap P5 · `urls.py:5`, `:24` | 9.x로 올리거나 DEBUG일 때만 로드, 서버가 뜬다 | `manage.py check` |

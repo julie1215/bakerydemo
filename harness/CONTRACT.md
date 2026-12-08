@@ -53,10 +53,14 @@
 | 3 | 점검 | `.\.venv312\Scripts\python.exe manage.py check` | `System check identified no issues` |
 | 4 | 마이그레이션 | `.\.venv312\Scripts\python.exe manage.py makemigrations --check --dry-run` | `No changes detected` |
 | 5 | ☰ | `.venv312`로 서버를 켜고 좁은 창에서 ☰ 클릭 | 메뉴가 열린다 |
-| 6 | 테스트 · 기대값 그대로 | `git diff baseline -- bakerydemo/tests bakerydemo/settings/test.py` | 출력 없음 |
+| 6 | 테스트 · 기대값 그대로 | `git diff baseline -- bakerydemo/tests bakerydemo/settings/test.py` | 아래 예외 한 곳만 |
 | 7 | 원본 그대로 | `py -3.12 ..\setup\kituv.py pip list -p .venv` · `git diff legacy-start..baseline --stat`는 테스트 · 하네스 · notes만 | wagtail 2.16.3 · Django 4.0.10 |
 | 8 | 실제 DB | 실제 DB를 올린 뒤 2번 명령 (`DataTests`가 실제 DB를 센다) | 페이지 31 · 이미지 37 그대로 |
 | 9 | 커밋 | `git status` · `git log --oneline` | 셋업이 만든 파일(`.venv*` · DB · 미디어) 없이 깨끗하고, 올린 결과가 커밋됨 |
+
+### 완료 기준 6번의 예외 (사람이 정함, 2026-12-08)
+
+- `bakerydemo/tests/test_keep.py:147`: `bread` 검색 기대값에서 `/breads/bagel/`을 뺐다. Bagel 글자에는 "bread"가 없고, 원본은 색인에 남은 옛 제목(`wagtailsearch_indexentry` id 29 `'Rye Bread'`)이 맞아서 냈다. 근거: `notes/keep.md` 검색 절, `notes/review-upgrade.md`.
 
 ## 변경 범위
 

@@ -30,7 +30,8 @@
 - [x] 화요일 12:00은 영업시간(9am–8pm) 안인데도 closed (아래 주의의 버그)
 
 ## 검색
-- [x] `bread` → 빵 2개(Bagel, Black bread) + 글 4편
+- [x] `bread` → 빵 1개(Black bread) + 글 4편
+  - 2026-12-08 변경: 원본은 Bagel도 냈지만, Bagel 글자에는 "bread"가 없고 색인에 남은 옛 제목("Rye Bread", `wagtailsearch_indexentry` id 29)이 맞은 것이었다. Wagtail 8.1 검색은 그 줄을 보지 않는다. 사람이 정해 기대값에서 뺐다(`test_keep.py:147`).
 - [x] `yeast` → 글 1편(Tracking Wild Yeast)
 - [x] `reykjavik` → 매장 1곳
 - [x] 결과 없음 → "No results found"

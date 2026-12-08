@@ -144,7 +144,7 @@ class SearchTests(TestCase):
 
     def test_finds_posts_breads_and_locations(self):
         self.assertEqual(self.search('bread'), {
-            '/breads/bagel/', '/breads/black-bread/',
+            '/breads/black-bread/',
             '/blog/bread-circuses/', '/blog/icelandic-baking/',
             '/blog/joy-baking-soda/', '/blog/sliced-bread/',
         })

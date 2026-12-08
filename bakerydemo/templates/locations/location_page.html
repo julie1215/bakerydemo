@@ -71,9 +71,11 @@
                 </div>
             </div>
 
+            {% if google_map_api_key %}
             <div class="map-container">
                 <div id="map" class="maps embed-container"></div>
             </div>
+            {% endif %}
         </div>
 
         <div class="container">
@@ -106,6 +108,8 @@
         });
         }
     </script>
+    {% if google_map_api_key %}
     <script src="https://maps.googleapis.com/maps/api/js?key={{ google_map_api_key }}&callback=initMap" async defer></script>
+    {% endif %}
 
 {% endblock content %}
